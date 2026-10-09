@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { Search, TrendingUp, MapPin } from 'lucide-react';
 
 export function HeroES() {
-  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const headlineRef = useRef<HTMLParagraphElement>(null);
   const illustrationRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -39,8 +39,8 @@ export function HeroES() {
     document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const line1 = 'Posiciona alto en Google.'.split(' ');
-  const line2 = 'Corre en automático.'.split(' ');
+  const line1 = 'Domina tu'.split(' ');
+  const line2 = 'mercado local.'.split(' ');
 
   return (
     <section className="relative min-h-[100dvh] flex items-center pt-32 pb-[80px] overflow-hidden bg-brand-bg">
@@ -54,32 +54,33 @@ export function HeroES() {
 
       <div className="w-full max-w-[1200px] mx-auto px-6 md:px-12 relative z-10 flex items-center justify-between">
         <div className="max-w-[640px] GSAP-reveal" data-reveal>
-          <div className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-accent mb-6">
-            Sitios web &amp; Apps &nbsp;&middot;&nbsp; SEO local &nbsp;&middot;&nbsp; Automatizaciones
-          </div>
+          {/* The H1 carries the GBP category + city for Google; the big headline below is the visible pitch. */}
+          <h1 className="font-mono text-[11px] font-normal uppercase tracking-[0.15em] text-brand-accent mb-6">
+            Agencia de marketing en San Salvador
+          </h1>
 
-          <h1
+          <p
             ref={headlineRef}
             className="font-display italic text-brand-primary text-[48px] md:text-[76px] leading-[1.08] mb-6 flex flex-wrap"
           >
-            <div className="w-full flex flex-wrap gap-x-[0.25em] mb-1">
+            <span className="w-full flex flex-wrap gap-x-[0.25em] mb-1">
               {line1.map((word, i) => (
                 <span key={`l1-${i}`} className="inline-block overflow-hidden pb-[0.18em] -mb-[0.18em]">
                   <span className="word inline-block translate-y-[32px] opacity-0">{word}</span>
                 </span>
               ))}
-            </div>
-            <div className="w-full flex flex-wrap gap-x-[0.25em]">
+            </span>
+            <span className="w-full flex flex-wrap gap-x-[0.25em]">
               {line2.map((word, i) => (
                 <span key={`l2-${i}`} className="inline-block overflow-hidden pb-[0.18em] -mb-[0.18em]">
                   <span className="word inline-block translate-y-[32px] opacity-0">{word}</span>
                 </span>
               ))}
-            </div>
-          </h1>
+            </span>
+          </p>
 
           <p className="font-sans font-light text-[18px] text-brand-muted max-w-[520px] mt-6 mb-10 leading-relaxed GSAP-reveal" data-reveal>
-            Construimos sitios web de alto ranking que capturan leads locales, optimizamos tu presencia en Google, y desplegamos automatizaciones a la medida para eliminar tu trabajo administrativo manual.
+            Diseñamos sitios web optimizados, gestionamos tu presencia en Google y automatizamos tu seguimiento de leads para que no pierdas oportunidades.
           </p>
 
           <div className="flex items-center gap-6 mt-10 GSAP-reveal" data-reveal>
@@ -91,7 +92,7 @@ export function HeroES() {
             </button>
             <button
               onClick={scrollToWork}
-              className="font-sans font-normal text-[14px] text-brand-accent hover:underline cursor-pointer transition-colors duration-250"
+              className="inline-flex items-center min-h-[44px] font-sans font-normal text-[14px] text-brand-accent hover:underline cursor-pointer transition-colors duration-250"
             >
               Ver una demo →
             </button>

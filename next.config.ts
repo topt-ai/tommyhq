@@ -1,4 +1,5 @@
 import type {NextConfig} from 'next';
+import path from 'node:path';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -20,6 +21,19 @@ const nextConfig: NextConfig = {
     ],
   },
   output: 'standalone',
+  // A stray package-lock.json in the home folder made Next.js trace the whole home directory.
+  outputFileTracingRoot: path.join(__dirname),
+  async redirects() {
+    return [
+      { source: '/es-sv/google-meta-ads', destination: '/es-sv/publicidad', permanent: true },
+      // Parts of the local SEO service that used to have their own pages.
+      ...['perfil-de-google', 'google-maps', 'resenas'].map((slug) => ({
+        source: `/es-sv/seo-local/${slug}`,
+        destination: '/es-sv/seo-local',
+        permanent: true,
+      })),
+    ];
+  },
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.

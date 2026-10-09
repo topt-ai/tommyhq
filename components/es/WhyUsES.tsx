@@ -33,7 +33,7 @@ export function WhyUsES() {
               &quot;Solo ganamos<br />si tú ganas.&quot;
             </h2>
             <p className="font-sans font-light text-[18px] text-brand-muted leading-relaxed max-w-md">
-              Eso significa sin contratos largos, sin vueltas, y sin reportes de vanidad llenos de números que no pagan tus cuentas.
+              Eso significa sin contratos largos, sin vueltas y sin números bonitos que no pagan tus cuentas.
             </p>
           </div>
 

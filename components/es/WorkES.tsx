@@ -50,7 +50,7 @@ export function WorkES() {
             <div className="w-[44px] h-[44px] rounded-full border border-brand-border bg-brand-bg flex items-center justify-center text-brand-accent mb-6">
               <Search size={20} />
             </div>
-            <h3 className="font-display text-[26px] text-brand-primary mb-3">Recibe una auditoría gratuita</h3>
+            <h3 className="font-display text-[26px] text-brand-primary mb-3">Recibe una auditoría sin costo</h3>
             <p className="font-sans font-light text-[15px] text-brand-muted leading-[1.7] mb-6">
               Revisamos dónde apareces en Google y en buscadores de IA, y te decimos exactamente qué te está frenando.
             </p>

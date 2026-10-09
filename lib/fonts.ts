@@ -20,5 +20,8 @@ export const jetbrainsMono = JetBrains_Mono({
 export const shipporiMincho = Shippori_Mincho({ 
   weight: ['400', '800'], 
   subsets: ['latin'],
-  variable: '--font-shippori'
+  variable: '--font-shippori',
+  // Only used for the wordmark. Preloading it pulled in 100+ font files on every page.
+  preload: false,
+  display: 'swap'
 });

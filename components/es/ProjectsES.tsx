@@ -1,6 +1,7 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
-type Project = {
+export type Project = {
   client: string;
   tags: string[];
   result: string;
@@ -10,7 +11,7 @@ type Project = {
   cta: string | null;
 };
 
-const PROJECTS: Project[] = [
+export const PROJECTS: Project[] = [
   {
     client: 'The Tooth Boutique',
     tags: ['Sitio web', 'SEO local'],
@@ -101,52 +102,63 @@ export function ProjectsES() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {PROJECTS.map((p) => (
-            <div
-              key={p.client}
-              className="group relative rounded-[16px] bg-brand-surface border border-brand-border hover:border-brand-border-hover overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-1 GSAP-reveal"
-              data-reveal
-            >
-              <div className="relative bg-brand-bg border-b border-brand-border overflow-hidden" style={{ aspectRatio: '16 / 10' }}>
-                <Image
-                  src={p.img}
-                  alt={p.client}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className={`object-cover transition-all duration-500 group-hover:scale-105 ${p.hoverImg ? 'group-hover:opacity-0' : ''}`}
-                />
-                {p.hoverImg && (
-                  <Image
-                    src={p.hoverImg}
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-105"
-                  />
-                )}
-              </div>
-              <div className="p-6">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {p.tags.map((t) => (
-                    <span key={t} className="font-mono text-[10px] text-brand-muted border border-brand-border rounded-full px-2.5 py-0.5">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="font-display text-[20px] text-brand-primary mb-2">{p.client}</h3>
-                <p className="font-sans font-light text-[14px] text-brand-muted leading-[1.6] mb-5">{p.result}</p>
-                {p.href ? (
-                  <a href={p.href} target="_blank" rel="noreferrer" className="font-sans font-normal text-[14px] text-brand-accent hover:underline">
-                    {p.cta} →
-                  </a>
-                ) : (
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-muted">Caso interno</span>
-                )}
-              </div>
-            </div>
+            <ProjectCard key={p.client} project={p} />
           ))}
+        </div>
+
+        <div className="mt-10">
+          <Link href="/es-sv/proyectos" className="font-sans text-[14px] text-brand-accent hover:underline">
+            Ver todos los proyectos →
+          </Link>
         </div>
 
       </div>
     </section>
+  );
+}
+
+export function ProjectCard({ project: p, reveal = true }: { project: Project; reveal?: boolean }) {
+  return (
+    <div
+      className={`group relative rounded-[16px] bg-brand-surface border border-brand-border hover:border-brand-border-hover overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-1 ${reveal ? 'GSAP-reveal' : ''}`}
+      data-reveal={reveal || undefined}
+    >
+      <div className="relative bg-brand-bg border-b border-brand-border overflow-hidden" style={{ aspectRatio: '16 / 10' }}>
+        <Image
+          src={p.img}
+          alt={p.client}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className={`object-cover transition-all duration-500 group-hover:scale-105 ${p.hoverImg ? 'group-hover:opacity-0' : ''}`}
+        />
+        {p.hoverImg && (
+          <Image
+            src={p.hoverImg}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-105"
+          />
+        )}
+      </div>
+      <div className="p-6">
+        <div className="flex flex-wrap gap-2 mb-4">
+          {p.tags.map((t) => (
+            <span key={t} className="font-mono text-[10px] text-brand-muted border border-brand-border rounded-full px-2.5 py-0.5">
+              {t}
+            </span>
+          ))}
+        </div>
+        <h3 className="font-display text-[20px] text-brand-primary mb-2">{p.client}</h3>
+        <p className="font-sans font-light text-[14px] text-brand-muted leading-[1.6] mb-5">{p.result}</p>
+        {p.href ? (
+          <a href={p.href} target="_blank" rel="noreferrer" className="font-sans font-normal text-[14px] text-brand-accent hover:underline">
+            {p.cta} →
+          </a>
+        ) : (
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-muted">Caso interno</span>
+        )}
+      </div>
+    </div>
   );
 }

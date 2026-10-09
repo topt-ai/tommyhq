@@ -36,9 +36,9 @@ const WHATSAPP_URL =
 
 const FORMS: Record<FormKey, { label: string; submissionType: string; subcopy: string }> = {
   audit: {
-    label: 'Auditoría gratis',
+    label: 'Auditoría sin costo',
     submissionType: 'Rank audit request',
-    subcopy: '¿Quieres saber exactamente dónde estás parado? Auditamos gratis tu presencia en Google y en búsquedas con IA, y te decimos qué te está frenando.',
+    subcopy: '¿Quieres saber exactamente dónde estás parado? Auditamos sin costo tu presencia en Google y en búsquedas con IA, y te decimos qué te está frenando.',
   },
   demo: {
     label: 'Sitio demo',
@@ -143,13 +143,13 @@ export function ContactES() {
 
         {status !== 'success' && (
           <div className="GSAP-reveal flex justify-center mb-10" data-reveal>
-            <div className="inline-flex flex-wrap justify-center gap-1 p-1 rounded-full border border-brand-border bg-brand-bg">
+            <div className="grid grid-cols-3 w-full sm:inline-flex sm:w-auto gap-1 p-1 rounded-[18px] sm:rounded-full border border-brand-border bg-brand-bg">
               {(Object.keys(FORMS) as FormKey[]).map((key) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => switchForm(key)}
-                  className={`font-sans font-medium text-[13px] px-5 py-2 rounded-full transition-all duration-200 cursor-pointer ${
+                  className={`font-sans font-medium text-[12px] sm:text-[13px] leading-tight px-2 sm:px-5 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 rounded-[14px] sm:rounded-full transition-all duration-200 cursor-pointer ${
                     activeForm === key
                       ? 'bg-brand-hover text-white'
                       : 'text-brand-muted hover:text-brand-primary'
@@ -196,23 +196,23 @@ export function ContactES() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <Field label="Nombre" required>
-                  <input type="text" required value={form.firstName} onChange={update('firstName')} placeholder="Jane" className={inputClass} />
+                  <input type="text" required value={form.firstName} onChange={update('firstName')} placeholder="María" className={inputClass} />
                 </Field>
                 <Field label="Apellido" required>
-                  <input type="text" required value={form.lastName} onChange={update('lastName')} placeholder="Doe" className={inputClass} />
+                  <input type="text" required value={form.lastName} onChange={update('lastName')} placeholder="López" className={inputClass} />
                 </Field>
 
                 {activeForm !== 'default' && (
                   <Field label="Nombre del negocio" required>
-                    <input type="text" required value={form.businessName} onChange={update('businessName')} placeholder="Acme Roofing" className={inputClass} />
+                    <input type="text" required value={form.businessName} onChange={update('businessName')} placeholder="Clínica Dental Sonrisa" className={inputClass} />
                   </Field>
                 )}
 
                 <Field label="Email" required>
-                  <input type="email" required value={form.email} onChange={update('email')} placeholder="jane@company.com" className={inputClass} />
+                  <input type="email" required value={form.email} onChange={update('email')} placeholder="maria@tunegocio.com" className={inputClass} />
                 </Field>
                 <Field label="Teléfono" required>
-                  <input type="tel" required value={form.phone} onChange={update('phone')} placeholder="(555) 123-4567" className={inputClass} />
+                  <input type="tel" required value={form.phone} onChange={update('phone')} placeholder="7000 0000" className={inputClass} />
                 </Field>
               </div>
 
@@ -273,7 +273,7 @@ export function ContactES() {
             <span className="font-sans font-light text-[14px] text-brand-muted">
               ¿Prefieres email? Escríbenos a
             </span>
-            <a href="mailto:tommy@tommyhq.com" className="font-sans font-normal text-[14px] text-brand-accent hover:underline transition-all">
+            <a href="mailto:tommy@tommyhq.com" className="inline-block py-2 font-sans font-normal text-[14px] text-brand-accent hover:underline transition-all">
               tommy@tommyhq.com
             </a>
           </div>
@@ -353,7 +353,7 @@ function WebsiteField({
         <button
           type="button"
           onClick={onToggleNoWebsite}
-          className="font-sans text-[12px] text-brand-accent hover:underline cursor-pointer normal-case"
+          className="py-3 -my-3 font-sans text-[12px] text-brand-accent hover:underline cursor-pointer normal-case"
         >
           {noWebsite ? 'Sí tengo sitio web' : 'Todavía no tengo sitio web'}
         </button>

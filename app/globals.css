@@ -153,3 +153,24 @@ body {
     display: block;
   }
 }
+
+/* Gentle float for decorative page illustrations. */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='animate-[float'] { animation: none; }
+}
+
+/* Hearts rising from a sponsored post (Meta Ads illustration). */
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-70px) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='animate-[rise'] { animation: none; }
+}

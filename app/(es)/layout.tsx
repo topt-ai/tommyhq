@@ -6,17 +6,10 @@ import { ClientRoot } from '@/components/ClientRoot';
 import { ThemeScript } from '@/components/ThemeScript';
 import { Analytics } from '@vercel/analytics/next';
 
+// Page-specific title, description, canonical and hreflang live in each page's
+// metadata so subpages never inherit the home page's canonical.
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tommyhq.com'),
-  title: 'TommyHQ | Sistemas que funcionan solos',
-  description: 'Desarrollamos páginas web de alto impacto, optimizamos tu SEO local en Google y creamos automatizaciones a medida.',
-  alternates: {
-    languages: {
-      'en-US': '/',
-      'es-SV': '/es-sv/',
-      'x-default': '/',
-    },
-  },
+  metadataBase: new URL('https://www.tommyhq.com'),
   icons: {
     icon: '/favicon.svg',
     apple: '/favicon.svg',

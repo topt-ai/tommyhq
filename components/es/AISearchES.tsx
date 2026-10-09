@@ -3,11 +3,11 @@ import { RotatingQuery } from '@/components/RotatingQuery';
 const labels = ['SEO', 'GEO', 'AEO'];
 
 const QUERIES = [
-  'mejor techador en (tu ciudad)',
+  'mejor salón de belleza en (tu ciudad)',
   'mejor clínica dental en (tu ciudad)',
   'mejor abogado cerca de mí',
   'mejor taller mecánico en (tu ciudad)',
-  'mejor plomero en (tu ciudad)',
+  'mejor agente inmobiliario en (tu ciudad)',
   'mejor restaurante en (tu ciudad)',
 ];
 

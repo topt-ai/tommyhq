@@ -19,6 +19,11 @@ export function ThemeToggle({
     const current = (document.documentElement.getAttribute('data-theme') as Theme) || 'dark';
     setTheme(current);
     setMounted(true);
+
+    // Keep every toggle on the page in sync (e.g. desktop nav + mobile menu).
+    const onChange = (e: Event) => setTheme((e as CustomEvent<Theme>).detail);
+    window.addEventListener('themechange', onChange);
+    return () => window.removeEventListener('themechange', onChange);
   }, []);
 
   const toggle = () => {
