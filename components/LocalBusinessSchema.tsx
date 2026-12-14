@@ -64,7 +64,7 @@ export function LocalBusinessSchema() {
       'CRM',
       'Agentes de inteligencia artificial',
     ],
-    parentOrganization: { '@id': ORG_ID },
+    parentOrganization: { '@type': 'Organization', '@id': ORG_ID, name: 'TommyHQ', url: `${SITE}/` },
     ...(BUSINESS.googleMapsUrl && { hasMap: BUSINESS.googleMapsUrl }),
     ...(sameAs.length > 0 && { sameAs }),
     hasOfferCatalog: {

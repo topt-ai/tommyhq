@@ -5,6 +5,7 @@ import { LocalBusinessSchema } from '@/components/LocalBusinessSchema';
 import { ClientRoot } from '@/components/ClientRoot';
 import { ThemeScript } from '@/components/ThemeScript';
 import { Analytics } from '@vercel/analytics/next';
+import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 
 // Page-specific title, description, canonical and hreflang live in each page's
 // metadata so subpages never inherit the home page's canonical.
@@ -30,6 +31,7 @@ export default function RootLayout({
         <LocalBusinessSchema />
         <ClientRoot>{children}</ClientRoot>
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

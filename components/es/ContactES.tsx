@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent, ReactNode } from 'react';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 type FormKey = 'default' | 'audit' | 'demo';
 
@@ -14,6 +15,7 @@ type FormState = {
   website: string;
   googleMapsUrl: string;
   message: string;
+  howHeard: string;
 };
 
 const EMPTY: FormState = {
@@ -25,6 +27,7 @@ const EMPTY: FormState = {
   website: '',
   googleMapsUrl: '',
   message: '',
+  howHeard: '',
 };
 
 const WEBHOOK_URL =
@@ -33,6 +36,15 @@ const WEBHOOK_URL =
 const WHATSAPP_URL =
   'https://wa.me/50372018215?text=' +
   encodeURIComponent('Hola, quiero más información sobre TommyHQ');
+
+const HOW_HEARD = [
+  'Google',
+  'Google Maps',
+  'ChatGPT u otra IA',
+  'Facebook o Instagram',
+  'Recomendación',
+  'Otro',
+];
 
 const FORMS: Record<FormKey, { label: string; submissionType: string; subcopy: string }> = {
   audit: {
@@ -73,7 +85,7 @@ export function ContactES() {
   }, []);
 
   const update = (field: keyof FormState) => (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
 
   const switchForm = (key: FormKey) => {
@@ -114,6 +126,7 @@ export function ContactES() {
       });
 
       if (!res.ok) throw new Error(`Request failed with ${res.status}`);
+      trackEvent('generate_lead', { form_type: activeForm, how_heard: form.howHeard || 'sin respuesta' });
       setStatus('success');
       setForm(EMPTY);
       setNoWebsite(false);
@@ -252,6 +265,17 @@ export function ContactES() {
                   </Field>
                 </div>
               )}
+
+              <div className="mt-5">
+                <Field label="¿Cómo nos conociste?" optional>
+                  <select value={form.howHeard} onChange={update('howHeard')} className={inputClass}>
+                    <option value="">Elige una opción</option>
+                    {HOW_HEARD.map((o) => (
+                      <option key={o} value={o}>{o}</option>
+                    ))}
+                  </select>
+                </Field>
+              </div>
 
               {status === 'error' && (
                 <div className="mt-5 font-sans text-[13px] text-[#E4707A]">

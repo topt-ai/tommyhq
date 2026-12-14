@@ -2,6 +2,7 @@ import { NavbarES } from '@/components/es/NavbarES';
 import { ContactES } from '@/components/es/ContactES';
 import { FooterES } from '@/components/es/FooterES';
 import { AreasStripES } from '@/components/es/AreasStripES';
+import { MapES } from '@/components/es/MapES';
 import { BUSINESS } from '@/lib/es/business';
 import { pageMetadata } from '@/lib/es/metadata';
 import { Breadcrumbs } from '@/components/es/ContentPageES';
@@ -77,6 +78,7 @@ export default function ContactoPage() {
       </section>
 
       <ContactES />
+      <MapES />
       <AreasStripES />
       <FooterES />
       <JsonLd data={breadcrumbSchema(crumbs)} />

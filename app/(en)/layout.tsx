@@ -4,6 +4,7 @@ import { dmSans, dmSerifDisplay, jetbrainsMono, shipporiMincho } from '@/lib/fon
 import { ClientRoot } from '@/components/ClientRoot';
 import { ThemeScript } from '@/components/ThemeScript';
 import { Analytics } from '@vercel/analytics/next';
+import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 
 // Page-specific title, description, canonical and hreflang live in each page's
 // metadata so subpages never inherit the home page's canonical.
@@ -28,6 +29,7 @@ export default function RootLayout({
       <body className="antialiased font-sans bg-brand-bg text-brand-primary min-h-screen flex flex-col selection:bg-brand-accent selection:text-white">
         <ClientRoot>{children}</ClientRoot>
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

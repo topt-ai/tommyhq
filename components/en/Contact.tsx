@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent, ReactNode } from 'react';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 type FormKey = 'default' | 'audit' | 'demo';
 
@@ -110,6 +111,7 @@ export function Contact() {
       });
 
       if (!res.ok) throw new Error(`Request failed with ${res.status}`);
+      trackEvent('generate_lead', { form_type: activeForm });
       setStatus('success');
       setForm(EMPTY);
       setNoWebsite(false);

@@ -17,6 +17,7 @@ import { FAQES } from '@/components/es/FAQES';
 import { ContactES } from '@/components/es/ContactES';
 import { FooterES } from '@/components/es/FooterES';
 import { AreasStripES } from '@/components/es/AreasStripES';
+import { MapES } from '@/components/es/MapES';
 
 const TITLE = 'Agencia de Marketing en San Salvador | Páginas Web, SEO Local y Google Ads | TommyHQ';
 const DESCRIPTION =
@@ -66,6 +67,7 @@ export default function HomeES() {
       <FAQES />
       <AreasStripES />
       <ContactES />
+      <MapES />
       <FooterES />
       <JsonLd data={webPageSchema({ path: '/es-sv', name: TITLE, description: DESCRIPTION })} />
       <JsonLd data={faqSchema(HOME_FAQS)} />
