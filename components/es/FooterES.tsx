@@ -87,9 +87,14 @@ export function FooterES() {
           <div className="font-sans font-light text-[12px] text-brand-muted">
             Todos los derechos reservados &middot; {new Date().getFullYear()}
           </div>
-          <Link href="/es-sv/politicas" className="inline-block py-2 font-sans font-light text-[12px] text-brand-muted hover:text-brand-primary transition-colors">
-            Política de privacidad
-          </Link>
+          <div className="flex items-center gap-5">
+            <Link href="/es-sv/politicas" className="inline-block py-2 font-sans font-light text-[12px] text-brand-muted hover:text-brand-primary transition-colors">
+              Política de privacidad
+            </Link>
+            <Link href="/es-sv/terminos" className="inline-block py-2 font-sans font-light text-[12px] text-brand-muted hover:text-brand-primary transition-colors">
+              Términos y condiciones
+            </Link>
+          </div>
           <div className="font-sans font-light text-[12px] text-brand-muted">
             Hecho por <span className="text-brand-accent">TommyHQ</span>
           </div>

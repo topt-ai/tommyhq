@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   description: 'Cómo TommyHQ recopila, usa y protege la información que nos compartes a través de este sitio, WhatsApp y correo.',
 });
 
-const UPDATED = '6 de octubre de 2026';
+const UPDATED = '21 de diciembre de 2026';
 
 const SECTIONS: { title: string; paragraphs?: string[]; items?: string[]; after?: string[] }[] = [
   {
@@ -52,7 +52,7 @@ const SECTIONS: { title: string; paragraphs?: string[]; items?: string[]; after?
   {
     title: 'Estadísticas del sitio',
     paragraphs: [
-      'Medimos de forma anónima cuántas personas visitan el sitio y qué páginas ven, para mejorarlo. Esta medición no usa cookies de seguimiento ni te identifica personalmente.',
+      'Usamos Google Analytics para saber cuántas personas visitan el sitio, qué páginas ven y si nos contactan por el formulario, WhatsApp, teléfono o correo. Google Analytics guarda cookies en tu navegador para contar visitas, pero no nos dice tu nombre ni tus datos de contacto. Puedes borrarlas o bloquearlas desde la configuración de tu navegador.',
       'El sitio guarda en tu navegador si prefieres el modo claro u oscuro. Esa preferencia no sale de tu dispositivo.',
     ],
   },

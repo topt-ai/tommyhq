@@ -1,8 +1,3 @@
-'use client';
-
-import { useState } from 'react';
-import { Plus } from 'lucide-react';
-
 const FAQS = [
   {
     q: 'Will this work for my business?',
@@ -39,8 +34,6 @@ const FAQS = [
 ];
 
 export function FAQ() {
-  const [open, setOpen] = useState<number | null>(0);
-
   return (
     <section id="faq" className="bg-brand-bg py-[120px] border-t border-brand-border">
       <div className="w-full max-w-[820px] mx-auto px-6 md:px-12">
@@ -54,36 +47,17 @@ export function FAQ() {
           </h2>
         </div>
 
-        <div className="border-t border-brand-border GSAP-reveal" data-reveal>
-          {FAQS.map((item, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={i} className="border-b border-brand-border">
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between gap-6 text-left py-6 cursor-pointer group"
-                  aria-expanded={isOpen}
-                >
-                  <span className="font-display text-[20px] md:text-[24px] text-brand-primary leading-snug">
-                    {item.q}
-                  </span>
-                  <Plus
-                    size={22}
-                    className={`shrink-0 text-brand-accent transition-transform duration-300 ${isOpen ? 'rotate-45' : 'rotate-0'}`}
-                  />
-                </button>
-                <div
-                  className="overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]"
-                  style={{ maxHeight: isOpen ? '320px' : '0px', opacity: isOpen ? 1 : 0 }}
-                >
-                  <p className="font-sans font-light text-[15px] md:text-[16px] text-brand-muted leading-[1.7] pb-6 pr-10">
-                    {item.a}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+        <div className="border-t border-brand-border">
+          {FAQS.map((item) => (
+            <div key={item.q} className="border-b border-brand-border py-6">
+              <h3 className="font-display font-normal text-[20px] md:text-[24px] text-brand-primary leading-snug mb-3">
+                {item.q}
+              </h3>
+              <p className="font-sans font-light text-[15px] md:text-[16px] text-brand-muted leading-[1.7] pr-10">
+                {item.a}
+              </p>
+            </div>
+          ))}
         </div>
 
       </div>

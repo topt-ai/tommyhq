@@ -10,10 +10,19 @@ const languages = {
   'x-default': `${baseUrl}/`,
 };
 
+// Date each page's content last really changed. Update a date only when that page's
+// content changes, never on every deploy (Google ignores dates that always move).
+const UPDATED = {
+  home: '2026-12-13',
+  services: '2026-10-09',
+  pages: '2026-10-09',
+  contact: '2026-12-13',
+  legal: '2026-12-21',
+};
+
 // Only real, indexable pages. Service pages come from lib/es/services.ts.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-  const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
+  const page = (path: string, priority: number, lastModified: string = UPDATED.pages): MetadataRoute.Sitemap[number] => ({
     url: `${baseUrl}${path}`,
     lastModified,
     changeFrequency: 'monthly',
@@ -21,13 +30,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   return [
-    { ...page('/', 1), alternates: { languages } },
-    { ...page('/es-sv', 1), alternates: { languages } },
-    ...CATEGORIES.flatMap((c) => [page(categoryPath(c), 0.9), ...c.services.map((s) => page(servicePath(c, s), 0.8))]),
+    { ...page('/', 1, UPDATED.home), alternates: { languages } },
+    { ...page('/es-sv', 1, UPDATED.home), alternates: { languages } },
+    ...CATEGORIES.flatMap((c) => [
+      page(categoryPath(c), 0.9, UPDATED.services),
+      ...c.services.map((s) => page(servicePath(c, s), 0.8, UPDATED.services)),
+    ]),
     page('/es-sv/proyectos', 0.7),
     ...(AREAS_ENABLED ? [page('/es-sv/zonas', 0.7), ...AREAS.map((a) => page(areaPath(a), 0.7))] : []),
     page('/es-sv/nosotros', 0.6),
-    page('/es-sv/contacto', 0.6),
-    page('/es-sv/politicas', 0.3),
+    page('/es-sv/contacto', 0.6, UPDATED.contact),
+    page('/es-sv/politicas', 0.3, UPDATED.legal),
+    page('/es-sv/terminos', 0.3, UPDATED.legal),
   ];
 }
