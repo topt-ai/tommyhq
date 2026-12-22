@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { RotatingQuery } from '@/components/RotatingQuery';
 
 const labels = ['SEO', 'GEO', 'AEO'];
@@ -34,6 +35,10 @@ export function AISearch() {
             Ask any AI that. If your business isn&apos;t in the answer, that&apos;s exactly what we fix.
           </div>
         </div>
+
+        <Link href="/ai-seo" className="inline-flex items-center min-h-[44px] mb-8 font-sans text-[15px] text-brand-accent hover:underline">
+          See how we get AI to recommend you →
+        </Link>
 
         <div className="flex items-center justify-center gap-3 flex-wrap">
           {labels.map((label) => (

@@ -51,7 +51,7 @@ export default function NosotrosPage() {
             </p>
           </div>
           <img
-            src="/assets/tommy-about.webp"
+            src="/assets/tommy-portrait.webp"
             alt="Tommy, fundador de TommyHQ"
             className="w-full max-w-[420px] aspect-[4/5] object-cover rounded-[20px] border border-brand-border justify-self-center lg:justify-self-end"
           />

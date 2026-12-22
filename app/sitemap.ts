@@ -10,14 +10,21 @@ const languages = {
   'x-default': `${baseUrl}/`,
 };
 
+const aiSeoLanguages = {
+  'en-US': `${baseUrl}/ai-seo`,
+  'es-SV': `${baseUrl}/es-sv/seo-para-ia`,
+  'x-default': `${baseUrl}/ai-seo`,
+};
+
 // Date each page's content last really changed. Update a date only when that page's
 // content changes, never on every deploy (Google ignores dates that always move).
 const UPDATED = {
-  home: '2026-12-13',
+  home: '2026-12-22',
   services: '2026-10-09',
   pages: '2026-10-09',
-  contact: '2026-12-13',
-  legal: '2026-12-21',
+  contact: '2026-12-22',
+  legal: '2026-12-22',
+  aiSeo: '2026-12-22',
 };
 
 // Only real, indexable pages. Service pages come from lib/es/services.ts.
@@ -36,6 +43,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       page(categoryPath(c), 0.9, UPDATED.services),
       ...c.services.map((s) => page(servicePath(c, s), 0.8, UPDATED.services)),
     ]),
+    { ...page('/ai-seo', 0.9, UPDATED.aiSeo), alternates: { languages: aiSeoLanguages } },
+    { ...page('/es-sv/seo-para-ia', 0.9, UPDATED.aiSeo), alternates: { languages: aiSeoLanguages } },
     page('/es-sv/proyectos', 0.7),
     ...(AREAS_ENABLED ? [page('/es-sv/zonas', 0.7), ...AREAS.map((a) => page(areaPath(a), 0.7))] : []),
     page('/es-sv/nosotros', 0.6),

@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { BUSINESS } from '@/lib/es/business';
-import { CATEGORIES, categoryPath } from '@/lib/es/services';
+import { MENU_LINKS } from '@/lib/es/services';
 import { AREAS_ENABLED } from '@/lib/es/areas';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
@@ -68,10 +68,10 @@ export function NavbarES() {
           </Link>
           <div className="absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
             <ul className="min-w-[220px] rounded-[14px] border border-brand-border bg-brand-glass/95 backdrop-blur-[12px] p-2">
-              {CATEGORIES.map((c) => (
-                <li key={c.slug}>
+              {MENU_LINKS.map((c) => (
+                <li key={c.key}>
                   <Link
-                    href={categoryPath(c)}
+                    href={c.path}
                     className="block rounded-[10px] px-4 py-2.5 font-sans text-[14px] text-brand-muted hover:text-brand-primary hover:bg-glass-fill-strong transition-colors"
                   >
                     {c.name}
@@ -144,9 +144,9 @@ export function NavbarES() {
     >
       <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-accent px-4 pt-3 pb-2">Servicios</div>
       <ul>
-        {CATEGORIES.map((c) => (
-          <li key={c.slug}>
-            <Link href={categoryPath(c)} onClick={() => setMenuOpen(false)} className="block rounded-[12px] px-4 py-3 font-sans text-[16px] text-brand-primary hover:bg-glass-fill-strong">
+        {MENU_LINKS.map((c) => (
+          <li key={c.key}>
+            <Link href={c.path} onClick={() => setMenuOpen(false)} className="block rounded-[12px] px-4 py-3 font-sans text-[16px] text-brand-primary hover:bg-glass-fill-strong">
               {c.name}
             </Link>
           </li>

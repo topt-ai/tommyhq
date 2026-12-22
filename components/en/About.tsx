@@ -2,7 +2,7 @@ export function About() {
   return (
     <section id="about" className="relative h-screen">
       <div className="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true">
-        <img src="/assets/tommy-about.webp" alt="" className="w-full h-full object-cover" />
+        <img src="/assets/tommy-wide.webp" alt="" className="w-full h-full object-cover" />
       </div>
 
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/65" />

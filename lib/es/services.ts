@@ -770,3 +770,9 @@ export function lookupPath(path: string): { name: string; summary: string; path:
   const category = getCategory(categorySlug);
   return category && { name: category.name, summary: category.summary, path };
 }
+
+// Service links for the menu and footer: every category, plus pages with their own layout.
+export const MENU_LINKS = CATEGORIES.flatMap((c) => [
+  { key: c.slug, name: c.name, path: categoryPath(c) },
+  ...(c.slug === 'seo-local' ? [{ key: 'seo-para-ia', name: 'SEO para IA', path: '/es-sv/seo-para-ia' }] : []),
+]);

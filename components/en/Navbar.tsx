@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,6 +23,8 @@ export function Navbar() {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      router.push(`/#${id}`);
     }
   };
 
@@ -32,12 +37,13 @@ export function Navbar() {
           : 'bg-transparent border border-transparent'
       )}
     >
-      <div
+      <Link
+        href="/"
         className="text-[16px] tracking-[0.04em] text-brand-primary whitespace-nowrap font-brand"
         style={{ fontWeight: 500 }}
       >
         Tommy HQ
-      </div>
+      </Link>
       <div className="hidden sm:flex items-center gap-6">
         <button
           onClick={() => scrollToSection('work')}
@@ -51,6 +57,12 @@ export function Navbar() {
         >
           Services
         </button>
+        <Link
+          href="/ai-seo"
+          className="font-sans font-normal text-[14px] text-brand-muted hover:text-brand-primary transition-colors duration-250"
+        >
+          AI SEO
+        </Link>
       </div>
       <ThemeToggle />
       <button

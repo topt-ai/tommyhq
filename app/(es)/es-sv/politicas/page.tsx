@@ -19,7 +19,7 @@ const SECTIONS: { title: string; paragraphs?: string[]; items?: string[]; after?
   {
     title: 'Quiénes somos',
     paragraphs: [
-      `${BUSINESS.name} es una agencia de marketing ubicada en ${BUSINESS.addressLine}. Esta política explica qué información recopilamos cuando visitas este sitio o nos contactas, para qué la usamos y qué opciones tienes.`,
+      `${BUSINESS.name} es una agencia de marketing en ${BUSINESS.city}, ${BUSINESS.country}. Esta política explica qué información recopilamos cuando visitas este sitio o nos contactas, para qué la usamos y qué opciones tienes.`,
     ],
   },
   {

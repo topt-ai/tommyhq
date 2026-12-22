@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { BUSINESS } from '@/lib/es/business';
-import { CATEGORIES, categoryPath } from '@/lib/es/services';
+import { MENU_LINKS } from '@/lib/es/services';
 import { AREAS_ENABLED } from '@/lib/es/areas';
 
 const linkClass = 'inline-block py-1.5 font-sans font-light text-[13px] text-brand-muted hover:text-brand-primary transition-colors duration-250';
@@ -24,9 +24,9 @@ export function FooterES() {
         <nav aria-label="Servicios">
           <div className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-accent mb-4">Servicios</div>
           <ul className="flex flex-col gap-1">
-            {CATEGORIES.map((c) => (
-              <li key={c.slug}>
-                <Link href={categoryPath(c)} className={linkClass}>
+            {MENU_LINKS.map((c) => (
+              <li key={c.key}>
+                <Link href={c.path} className={linkClass}>
                   {c.name}
                 </Link>
               </li>

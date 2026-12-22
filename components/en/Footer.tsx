@@ -1,8 +1,14 @@
 'use client';
 
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+
 export function Footer() {
+  const router = useRouter();
   const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else router.push(`/#${id}`);
   };
 
   return (
@@ -27,6 +33,9 @@ export function Footer() {
           <button onClick={() => scrollToSection('work')} className="font-sans font-light text-[13px] text-brand-muted hover:text-brand-primary transition-colors duration-250 cursor-pointer">
             Demos
           </button>
+          <Link href="/ai-seo" className="font-sans font-light text-[13px] text-brand-muted hover:text-brand-primary transition-colors duration-250">
+            AI SEO
+          </Link>
         </div>
 
       </div>

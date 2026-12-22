@@ -2,7 +2,6 @@ import { NavbarES } from '@/components/es/NavbarES';
 import { ContactES } from '@/components/es/ContactES';
 import { FooterES } from '@/components/es/FooterES';
 import { AreasStripES } from '@/components/es/AreasStripES';
-import { MapES } from '@/components/es/MapES';
 import { BUSINESS } from '@/lib/es/business';
 import { pageMetadata } from '@/lib/es/metadata';
 import { Breadcrumbs } from '@/components/es/ContentPageES';
@@ -10,7 +9,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
 
 const DESCRIPTION =
-  'Escríbenos por WhatsApp, llámanos o déjanos tus datos. TommyHQ, agencia de marketing en Century Tower, San Salvador. Lunes a sábado.';
+  'Escríbenos por WhatsApp, llámanos o déjanos tus datos. TommyHQ, agencia de marketing en San Salvador. Lunes a sábado.';
 const crumbs = [
   { name: 'Inicio', path: '/es-sv' },
   { name: 'Contacto', path: '/es-sv/contacto' },
@@ -24,7 +23,7 @@ export const metadata = pageMetadata({
 });
 
 const ROWS = [
-  { label: 'Dirección', value: BUSINESS.addressLine },
+  { label: 'Zona', value: 'San Salvador y todo El Salvador' },
   { label: 'Teléfono', value: BUSINESS.phoneDisplay, href: BUSINESS.phoneHref },
   { label: 'WhatsApp', value: BUSINESS.phoneDisplay, href: BUSINESS.whatsappUrl, external: true },
   { label: 'Correo', value: BUSINESS.email, href: `mailto:${BUSINESS.email}` },
@@ -78,7 +77,6 @@ export default function ContactoPage() {
       </section>
 
       <ContactES />
-      <MapES />
       <AreasStripES />
       <FooterES />
       <JsonLd data={breadcrumbSchema(crumbs)} />

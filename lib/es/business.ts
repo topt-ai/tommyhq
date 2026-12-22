@@ -15,7 +15,6 @@ export const BUSINESS = {
   // The Google Business Profile (by its CID) and any social profiles. Both feed the
   // schema so Google and AI assistants can connect the website with the profile.
   googleMapsUrl: 'https://maps.google.com/?cid=18228491378907829224',
-  mapEmbedUrl: 'https://www.google.com/maps?cid=18228491378907829224&output=embed',
   // Add the agency's Instagram, Facebook or LinkedIn URLs here when they exist.
   sameAs: [] as string[],
   whatsappUrl:

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { RotatingQuery } from '@/components/RotatingQuery';
 
 const labels = ['SEO', 'GEO', 'AEO'];
@@ -34,6 +35,13 @@ export function AISearchES() {
             Pregúntale eso a cualquier IA. Si tu negocio no aparece en la respuesta, eso es exactamente lo que arreglamos.
           </div>
         </div>
+
+        <Link
+          href="/es-sv/seo-para-ia"
+          className="inline-flex items-center min-h-[44px] mb-8 font-sans text-[15px] text-brand-accent hover:underline"
+        >
+          Así hacemos que la IA te recomiende →
+        </Link>
 
         <div className="flex items-center justify-center gap-3 flex-wrap">
           {labels.map((label) => (

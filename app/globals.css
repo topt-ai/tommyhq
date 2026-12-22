@@ -174,3 +174,31 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [class*='animate-[rise'] { animation: none; }
 }
+
+/* Soft entrance for swapped text (AI answer demo). */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='animate-[fadeUp'] { animation: none; }
+}
+
+/* AI SEO page: assistants signalling to the business (components/AiOrbit.tsx). */
+.ai-orbit-ring { fill: none; stroke: var(--brand-border-hover); stroke-width: 1; stroke-dasharray: 3 9; transform-origin: 270px 240px; animation: aiSpin 60s linear infinite; }
+.ai-orbit-ring-slow { animation-duration: 90s; animation-direction: reverse; }
+.ai-orbit-glow { transform-origin: 270px 240px; animation: aiGlow 1.5s ease-in-out infinite; }
+.ai-orbit-line { fill: none; stroke: var(--brand-border-hover); stroke-width: 1; }
+.ai-orbit-pulse { fill: none; stroke: var(--brand-accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 16 200; stroke-dashoffset: -6; opacity: 0; animation: aiPulse 9s linear infinite; animation-delay: var(--d); }
+.ai-orbit-node { fill: var(--brand-surface); stroke: var(--brand-border-hover); stroke-width: 1.5; animation: aiNode 9s ease-out infinite; animation-delay: var(--d); }
+.ai-orbit-label { fill: var(--brand-primary); font-family: var(--font-sans); font-size: 20px; }
+.ai-orbit-core { fill: var(--brand-hover); }
+.ai-orbit-center { fill: #fff; font-family: var(--font-sans); font-size: 20px; font-weight: 500; }
+@keyframes aiSpin { to { transform: rotate(360deg); } }
+@keyframes aiGlow { 0%, 100% { transform: scale(0.9); opacity: 0.7; } 80% { transform: scale(1.08); opacity: 1; } }
+@keyframes aiPulse { 0% { stroke-dashoffset: -6; opacity: 0; } 2%, 15% { opacity: 1; } 17%, 100% { stroke-dashoffset: -56; opacity: 0; } }
+@keyframes aiNode { 0%, 24%, 100% { stroke: var(--brand-border-hover); } 2%, 17% { stroke: var(--brand-accent); } }
+@media (prefers-reduced-motion: reduce) {
+  .ai-orbit * { animation: none; }
+}
