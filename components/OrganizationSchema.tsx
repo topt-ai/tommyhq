@@ -18,7 +18,6 @@ export function OrganizationSchema() {
       'TommyHQ builds high-ranking websites, local SEO and Google Business Profile optimization, Google and Meta ads, and custom automations for local businesses.',
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: BUSINESS.phoneE164,
       email: BUSINESS.email,
       contactType: 'sales',
       availableLanguage: ['English', 'Spanish'],

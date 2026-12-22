@@ -84,7 +84,7 @@ export function Services() {
             </p>
 
             <div className="flex flex-wrap gap-2 mb-10">
-              <Tag label="GBP" />
+              <Tag label="Google Maps" />
               <Tag label="Local Authority" />
               <Tag label="Google & Meta Ads" />
             </div>

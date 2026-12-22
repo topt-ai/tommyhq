@@ -15,7 +15,7 @@ const HEADER = `# TommyHQ
 
 > TommyHQ es una agencia de marketing en San Salvador, El Salvador. Ayuda a negocios locales a aparecer en Google y Google Maps (SEO local), a tener páginas web que traen clientes, a conseguir clientes con anuncios en Google, Facebook e Instagram, y a automatizar tareas como responder WhatsApp, dar seguimiento y agendar citas. Trabaja con negocios de todo El Salvador y también de forma remota.
 
-TommyHQ is a marketing agency based in San Salvador, El Salvador. It builds websites, local SEO and Google Business Profile optimization, Google and Meta ads, and automations for local businesses. English site: ${SITE}/
+TommyHQ is a marketing agency. It builds websites, local SEO and Google Business Profile optimization, Google and Meta ads, and automations for local businesses. English site: ${SITE}/
 
 ## Datos del negocio
 - Nombre: ${BUSINESS.name}
